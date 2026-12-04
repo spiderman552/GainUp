@@ -1,0 +1,311 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3FA103C005ECD58F6A5286B9 /* DeliveryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D993EF2000B28406FEA7829 /* DeliveryService.swift */; };
+		A0584F160891A0270F319E55 /* DietPlanData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 426F517548615A09B8532AB2 /* DietPlanData.swift */; };
+		148FB4828014AA38D9C46180 /* GainUpApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D2751EC018AAED3F2A3E58C /* GainUpApp.swift */; };
+		A875C0E1182E0FC8CFF4F3DF /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0DBAD9A0DB8EE1797090F67 /* Models.swift */; };
+		830B02A3AEEB3D3258D36D13 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EED0E0351255B886DE8D2E7 /* NotificationManager.swift */; };
+		4C5F877A31111D9DEFB3BFDE /* PushPlusService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3907D8B0347154B153981792 /* PushPlusService.swift */; };
+		1B3A1CA79F900B1F3194366F /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B8D03C189F9504F98CD9E96 /* Store.swift */; };
+		ACF92AE64FBBC207CCFF3278 /* Views/DeliveryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7B6DA082284B12D411977B1 /* Views/DeliveryView.swift */; };
+		4AF742D199578155AC8438DA /* Views/DietView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43F1775B36C6B0C613ED050A /* Views/DietView.swift */; };
+		818C4F1E0503704B7C6773AD /* Views/HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9F2150E39AD8D17AA4BA72C /* Views/HomeView.swift */; };
+		BBD6C336064D5D84577D2E04 /* Views/OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5144B548699856D271E9A72 /* Views/OnboardingView.swift */; };
+		D76F5D585E0A8F28D3A3FEE6 /* Views/RemindersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59921F44491E22CD9A7C3843 /* Views/RemindersView.swift */; };
+		0295DD5699A7FB4435A08D95 /* Views/RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 016933B202E151EF9138E7BF /* Views/RootView.swift */; };
+		51FF16094E9177729A7DB4D8 /* Views/SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F744F6D6EBF1B44CEF76CC1 /* Views/SettingsView.swift */; };
+		0F82CB4F0909148432774D6F /* Views/WeightView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB989B1AB272372EDA025D11 /* Views/WeightView.swift */; };
+		63F424FF86FBB92F5B73F3E6 /* Views/WorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF1541E5A02EE856E1246640 /* Views/WorkoutView.swift */; };
+		7ADEC8269971B345F18B48A5 /* WorkoutGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6F43885571700E119DAF4B /* WorkoutGenerator.swift */; };
+		DE35646AF8A7B45791C3C47F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 31622F5DB5AF44890238D799 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1D993EF2000B28406FEA7829 /* DeliveryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DeliveryService.swift"; sourceTree = "<group>"; };
+		426F517548615A09B8532AB2 /* DietPlanData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DietPlanData.swift"; sourceTree = "<group>"; };
+		3D2751EC018AAED3F2A3E58C /* GainUpApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GainUpApp.swift"; sourceTree = "<group>"; };
+		F0DBAD9A0DB8EE1797090F67 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Models.swift"; sourceTree = "<group>"; };
+		8EED0E0351255B886DE8D2E7 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NotificationManager.swift"; sourceTree = "<group>"; };
+		3907D8B0347154B153981792 /* PushPlusService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PushPlusService.swift"; sourceTree = "<group>"; };
+		9B8D03C189F9504F98CD9E96 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Store.swift"; sourceTree = "<group>"; };
+		C7B6DA082284B12D411977B1 /* DeliveryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DeliveryView.swift"; sourceTree = "<group>"; };
+		43F1775B36C6B0C613ED050A /* DietView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DietView.swift"; sourceTree = "<group>"; };
+		E9F2150E39AD8D17AA4BA72C /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HomeView.swift"; sourceTree = "<group>"; };
+		F5144B548699856D271E9A72 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OnboardingView.swift"; sourceTree = "<group>"; };
+		59921F44491E22CD9A7C3843 /* RemindersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RemindersView.swift"; sourceTree = "<group>"; };
+		016933B202E151EF9138E7BF /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RootView.swift"; sourceTree = "<group>"; };
+		4F744F6D6EBF1B44CEF76CC1 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SettingsView.swift"; sourceTree = "<group>"; };
+		DB989B1AB272372EDA025D11 /* WeightView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WeightView.swift"; sourceTree = "<group>"; };
+		BF1541E5A02EE856E1246640 /* WorkoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkoutView.swift"; sourceTree = "<group>"; };
+		8F6F43885571700E119DAF4B /* WorkoutGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkoutGenerator.swift"; sourceTree = "<group>"; };
+		31622F5DB5AF44890238D799 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		12F1C9823B7D241C34392D7F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8F130059427912E2BD061561 /* GainUp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GainUp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		B9340614599AB78F485950C7 = {
+			isa = PBXGroup;
+			children = (
+				1129B6A53940C88B539F2B2B /* GainUp */,
+				8F130059427912E2BD061561 /* GainUp.app */,
+			);
+			sourceTree = "<group>";
+		};
+		1129B6A53940C88B539F2B2B = {
+			isa = PBXGroup;
+			children = (
+				38DF21AEF4612506D6BE5CBE /* Views */,
+				1D993EF2000B28406FEA7829 /* DeliveryService.swift */,
+				426F517548615A09B8532AB2 /* DietPlanData.swift */,
+				3D2751EC018AAED3F2A3E58C /* GainUpApp.swift */,
+				F0DBAD9A0DB8EE1797090F67 /* Models.swift */,
+				8EED0E0351255B886DE8D2E7 /* NotificationManager.swift */,
+				3907D8B0347154B153981792 /* PushPlusService.swift */,
+				9B8D03C189F9504F98CD9E96 /* Store.swift */,
+				8F6F43885571700E119DAF4B /* WorkoutGenerator.swift */,
+				31622F5DB5AF44890238D799 /* Assets.xcassets */,
+				12F1C9823B7D241C34392D7F /* Info.plist */,
+			);
+			name = GainUp;
+			path = GainUp;
+			sourceTree = "<group>";
+		};
+		38DF21AEF4612506D6BE5CBE = {
+			isa = PBXGroup;
+			children = (
+				C7B6DA082284B12D411977B1 /* DeliveryView.swift */,
+				43F1775B36C6B0C613ED050A /* DietView.swift */,
+				E9F2150E39AD8D17AA4BA72C /* HomeView.swift */,
+				F5144B548699856D271E9A72 /* OnboardingView.swift */,
+				59921F44491E22CD9A7C3843 /* RemindersView.swift */,
+				016933B202E151EF9138E7BF /* RootView.swift */,
+				4F744F6D6EBF1B44CEF76CC1 /* SettingsView.swift */,
+				DB989B1AB272372EDA025D11 /* WeightView.swift */,
+				BF1541E5A02EE856E1246640 /* WorkoutView.swift */,
+			);
+			name = Views;
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		32F82AE5C68D670161ACEC5D /* GainUp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 354589B28580510B6EC24620 /* Build configuration list for PBXNativeTarget "GainUp" */;
+			buildPhases = (
+				7A70D71C385290AF96BF1031 /* Sources */,
+				424153ED3CD079DB4DB459AF /* Frameworks */,
+				285BB1C1430063331E9F5DD0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GainUp;
+			productName = GainUp;
+			productReference = 8F130059427912E2BD061561 /* GainUp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AFC74C69B8FAF538E614821C /* Project object */ = {
+			isa = PBXProject;
+			buildConfigurationList = 1F4E3D13C2320EDA50221924 /* Build configuration list for PBXProject "GainUp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh_CN;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh_CN",
+			);
+			mainGroup = B9340614599AB78F485950C7;
+			productRefGroup = B9340614599AB78F485950C7;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				32F82AE5C68D670161ACEC5D /* GainUp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		285BB1C1430063331E9F5DD0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DE35646AF8A7B45791C3C47F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7A70D71C385290AF96BF1031 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3FA103C005ECD58F6A5286B9 /* DeliveryService.swift in Sources */,
+				A0584F160891A0270F319E55 /* DietPlanData.swift in Sources */,
+				148FB4828014AA38D9C46180 /* GainUpApp.swift in Sources */,
+				A875C0E1182E0FC8CFF4F3DF /* Models.swift in Sources */,
+				830B02A3AEEB3D3258D36D13 /* NotificationManager.swift in Sources */,
+				4C5F877A31111D9DEFB3BFDE /* PushPlusService.swift in Sources */,
+				1B3A1CA79F900B1F3194366F /* Store.swift in Sources */,
+				ACF92AE64FBBC207CCFF3278 /* Views/DeliveryView.swift in Sources */,
+				4AF742D199578155AC8438DA /* Views/DietView.swift in Sources */,
+				818C4F1E0503704B7C6773AD /* Views/HomeView.swift in Sources */,
+				BBD6C336064D5D84577D2E04 /* Views/OnboardingView.swift in Sources */,
+				D76F5D585E0A8F28D3A3FEE6 /* Views/RemindersView.swift in Sources */,
+				0295DD5699A7FB4435A08D95 /* Views/RootView.swift in Sources */,
+				51FF16094E9177729A7DB4D8 /* Views/SettingsView.swift in Sources */,
+				0F82CB4F0909148432774D6F /* Views/WeightView.swift in Sources */,
+				63F424FF86FBB92F5B73F3E6 /* Views/WorkoutView.swift in Sources */,
+				7ADEC8269971B345F18B48A5 /* WorkoutGenerator.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		424153ED3CD079DB4DB459AF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		6C317A5D085C4E40E91D20B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_BITCODE = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GainUp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "增重打卡";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gainup.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		2BEA899E5917D26FB7AA796A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_BITCODE = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GainUp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "增重打卡";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gainup.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		71BA26A0C4D2BDE50E70A4BA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		EAC730B93D30D027D09881A4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1F4E3D13C2320EDA50221924 /* Build configuration list for PBXProject "GainUp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				71BA26A0C4D2BDE50E70A4BA /* Debug */,
+				EAC730B93D30D027D09881A4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		354589B28580510B6EC24620 /* Build configuration list for PBXNativeTarget "GainUp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6C317A5D085C4E40E91D20B3 /* Debug */,
+				2BEA899E5917D26FB7AA796A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+};
+rootObject = AFC74C69B8FAF538E614821C /* Project object */;
+}
