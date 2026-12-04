@@ -45,7 +45,7 @@ jobs:
 
       - name: 打包为 ipa
         run: |
-          APP=$(find "$HOME/Library/Developer/Xcode/DerivedData" -type d -name GainUp.app -path '*Release-iphoneos*' | head -1)
+          APP=$(find "$GITHUB_WORKSPACE" -type d -name GainUp.app -path '*Release-iphoneos*' | head -1)
           echo "APP=$APP"
           mkdir Payload
           cp -R "$APP" Payload/
