@@ -70,6 +70,26 @@ def build_message(data, wake_type: str, now):
     return title, content
 
 
+def water_tip(now) -> str:
+    """根据当前时段生成喝水提醒（默认目标 2000ml / 6 杯）"""
+    hour = now.hour + now.minute / 60.0
+    slots = [8.5, 10.5, 12.5, 15.0, 18.5, 21.5]
+    idx = 0
+    for t in slots:
+        if hour >= t:
+            idx += 1
+    idx = max(1, min(idx, 6))
+    tips = [
+        "起床一杯温水（约 300ml），唤醒肠胃",
+        "上午补水 300ml，营养更好吸收",
+        "午饭配水 300ml，别用饮料代替",
+        "下午加餐时补 300ml，防止脱水",
+        "晚餐配水 300ml，全天已约 1500ml",
+        "睡前小口温水（约 200ml），别喝太多影响睡眠",
+    ]
+    return f"💧 喝水第 {idx}/6 杯：{tips[idx - 1]}（目标 2000ml）"
+
+
 def main():
     token = os.environ.get("PUSHPLUS_TOKEN", "").strip()
     if not token:
@@ -84,6 +104,7 @@ def main():
     if not title:
         print("当前时间没有匹配的餐次，跳过")
         sys.exit(0)
+    content = content + "\n\n" + water_tip(now)
     payload = json.dumps({
         "token": token,
         "title": title,
