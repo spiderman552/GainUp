@@ -1,0 +1,34 @@
+name: Build IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 编译（未签名）
+        run: |
+          xcodebuild -project GainUp.xcodeproj -target GainUp \
+            -configuration Release -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
+
+      - name: 打包为 ipa
+        run: |
+          cd build/Build/Products/Release-iphoneos
+          mkdir Payload
+          cp -R GainUp.app Payload/
+          zip -qry GainUp-unsigned.ipa Payload
+          cp GainUp-unsigned.ipa $GITHUB_WORKSPACE/
+
+      - name: 上传 ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: GainUp-unsigned-ipa
+          path: GainUp-unsigned.ipa
