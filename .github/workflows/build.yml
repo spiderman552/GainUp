@@ -50,7 +50,7 @@ jobs:
           mkdir Payload
           cp -R "$APP" Payload/
           zip -qry GainUp-unsigned.ipa Payload
-          cp GainUp-unsigned.ipa $GITHUB_WORKSPACE/
+
 
       - name: 上传 ipa
         uses: actions/upload-artifact@v4
