@@ -31,6 +31,10 @@ jobs:
           P("GainUp/Views/SettingsView.swift",
            ('Section("微信推送") {',"Section {"),
            ('                } footer: {\n                    Text("关注 pushplus','                } header: {\n                    Text("微信推送")\n                } footer: {\n                    Text("关注 pushplus'))
+          P("GainUp/Store.swift",("        let snapshot: Snapshot\n        if let data = try? Data(contentsOf: fileURL),",
+            '        let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]\n        let url = dir.appendingPathComponent("gainup_store.json")\n        let snapshot: Snapshot\n        if let data = try? Data(contentsOf: url),'))
+          P("GainUp/Views/HomeView.swift",("                    if let day {\n                        NavigationLink(\"查看全部\")",
+            '                    if day != nil {\n                        NavigationLink("查看全部")'))
           PYEOF
 
       - name: 编译（未签名）
