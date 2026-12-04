@@ -58,9 +58,12 @@ final class AppStore: ObservableObject {
         return dir.appendingPathComponent("gainup_store.json")
     }
 
-    init() {
+        init() {
+        let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let url = dir.appendingPathComponent("gainup_store.json")
         let snapshot: Snapshot
-        if let data = try? Data(contentsOf: fileURL),
+        if let data = try? Data(contentsOf: url),
+
            let decoded = try? JSONDecoder().decode(Snapshot.self, from: data) {
             snapshot = decoded
         } else {
