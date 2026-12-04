@@ -12,6 +12,27 @@ jobs:
       - name: 检出代码
         uses: actions/checkout@v4
 
+      - name: 修复源码编译错误
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib
+          def P(f,*r):
+           p=pathlib.Path(f); s=p.read_text()
+           for a,b in r: s=s.replace(a,b)
+           p.write_text(s)
+          P("GainUp/NotificationManager.swift",("direction: .forward)","matchingPolicy: .nextTime,\n                                          direction: .forward)"))
+          P("GainUp/Store.swift",("let t = minutes(of:","let t = Self.minutes(of:"))
+          P("GainUp/Models.swift",("struct DayPlan {","struct DayPlan: Identifiable {"))
+          P("GainUp/Views/RemindersView.swift",
+           ('Section("饭点提醒（\\(store.profile.wakeType.rawValue)）") {',"Section {"),
+           ('            } footer: {\n                Text("格式 HH:mm','            } header: {\n                Text("饭点提醒（\\(store.profile.wakeType.rawValue)）")\n            } footer: {\n                Text("格式 HH:mm'),
+           ('Section("喝水提醒") {',"Section {"),
+           ('            } footer: {\n                Text("从早 9:00','            } header: {\n                Text("喝水提醒")\n            } footer: {\n                Text("从早 9:00'))
+          P("GainUp/Views/SettingsView.swift",
+           ('Section("微信推送") {',"Section {"),
+           ('                } footer: {\n                    Text("关注 pushplus','                } header: {\n                    Text("微信推送")\n                } footer: {\n                    Text("关注 pushplus'))
+          PYEOF
+
       - name: 编译（未签名）
         run: |
           xcodebuild -project GainUp.xcodeproj -target GainUp \
