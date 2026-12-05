@@ -1,22 +1,148 @@
-name: 微信定时推送今日食谱
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+定时推送今日食谱到微信（经 pushplus）。
 
-on:
-  schedule:
-    - cron: "0 0 * * *"
-    - cron: "0 4 * * *"
-    - cron: "0 7 * * *"
-    - cron: "30 10 * * *"
-    - cron: "30 13 * * *"
-  workflow_dispatch:
+人性化设计：
+- 只设一次 WAKE_TYPE（morning/noon/evening），提醒时间自动按对应作息的餐次走；
+- GitHub Actions 每小时触发一次，脚本只在「刚过某个餐次 60 分钟内」才真正推送，
+  其余时间静默跳过（不调用 pushplus，不浪费推送额度）；
+- 每个作息的第一餐推「全天食谱」，之后每餐推「这一餐吃什么」，并附喝水提醒。
 
-jobs:
-  notify:
-    runs-on: ubuntu-latest
-    steps:
-      - name: 检出代码
-        uses: actions/checkout@v4
-      - name: 推送到微信
-        env:
-          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
-          WAKE_TYPE: morning
-        run: python3 scripts/pushplus_notify.py
+环境变量：PUSHPLUS_TOKEN（必填）；WAKE_TYPE（可选，默认 morning）。
+"""
+import json
+import os
+import sys
+import datetime
+import zoneinfo
+import urllib.request
+
+BJ = zoneinfo.ZoneInfo("Asia/Shanghai")
+BASE_DATE = datetime.date(2001, 1, 1)  # 与 App 内食谱轮换基准一致
+WINDOW_MIN = 60  # 餐次后多久内算命中（配合每小时触发，保证每餐只推一次）
+
+WATER_TIPS = [
+    "起床后先喝一杯温水（约 300ml），唤醒肠胃",
+    "再补一杯（约 300ml），别等口渴才喝",
+    "加餐配一杯水（约 300ml），帮助消化吸收",
+    "继续补水（约 300ml），保持节奏",
+    "这一杯约 300ml，全天累计约 1500ml",
+    "睡前小口温水（约 200ml），别喝太多影响睡眠",
+    "夜间少量温水（约 200ml），避免影响睡眠",
+]
+
+
+def rotation_index() -> int:
+    today = datetime.datetime.now(BJ).date()
+    return ((today - BASE_DATE).days % 3 + 3) % 3
+
+
+def slot_minutes(t: str) -> int:
+    try:
+        h, m = t.split(":")
+        return int(h) * 60 + int(m)
+    except Exception:
+        return 0
+
+
+def pick_slot(wt, now):
+    """找当前时间刚过去的那个餐次（含跨午夜）。返回 (序号, 餐次, 相差分钟) 或 None。"""
+    now_mins = now.hour * 60 + now.minute
+    bases = [0]
+    if now_mins < 180:  # 凌晨：把时间视作前一天延续，以匹配昨夜餐次
+        bases.append(1440)
+    for base in bases:
+        eff = now_mins + base
+        best_i, best_diff = None, 10 ** 9
+        for i, meta in enumerate(wt["template"]):
+            diff = eff - slot_minutes(meta["time"])
+            if 0 <= diff < best_diff:
+                best_diff, best_i = diff, i
+        if best_i is not None and best_diff < WINDOW_MIN:
+            return best_i, wt["template"][best_i], best_diff
+    return None
+
+
+def water_tip(i: int, total: int) -> str:
+    text = WATER_TIPS[min(i, len(WATER_TIPS) - 1)]
+    return f"💧 喝水第 {i + 1}/{total} 杯：{text}（目标 2000ml）"
+
+
+def default_snack(data):
+    return data.get("defaultSnack", {"items": ["液态超肌餐一瓶"]})
+
+
+def build_message(data, wt, ref, slot_i: int, meta, idx: int):
+    template = wt["template"]
+    ref_name = ref.get("refName", f"参考{idx + 1}")
+
+    if slot_i == 0:
+        # 当天第一餐：推完整食谱
+        lines = [f"📅 今日增重食谱（{wt['label']} · {ref_name}）", ""]
+        for m in template:
+            meal = ref.get(m["id"], default_snack(data))
+            lines.append(f"🍽 {m['title']}（{m['time']}）")
+            lines.append("　" + "、".join(meal["items"]))
+            note = meal.get("note")
+            if note:
+                lines.append(f"　{note}")
+            lines.append("")
+        lines.append("每日碳水、肉食摄入量应不低于食谱推荐量。")
+        title = "今日增重食谱"
+        content = "\n".join(lines)
+    else:
+        meal = ref.get(meta["id"], default_snack(data))
+        title = f"⏰ 到点啦：{meta['title']}"
+        content = f"该{meta['title']}了（{meta['time']}）：\n" + "、".join(meal["items"])
+        note = meal.get("note")
+        if note:
+            content += f"\n{note}"
+
+    content += "\n\n" + water_tip(slot_i, len(template))
+    return title, content
+
+
+def main():
+    token = os.environ.get("PUSHPLUS_TOKEN", "").strip()
+    if not token:
+        print("缺少 PUSHPLUS_TOKEN，跳过发送")
+        sys.exit(0)
+    wake_type = os.environ.get("WAKE_TYPE", "morning").strip().lower()
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(script_dir, "diet_data.json"), encoding="utf-8") as f:
+        data = json.load(f)
+
+    if wake_type not in data["wakeTypes"]:
+        print(f"未知 WAKE_TYPE={wake_type}，跳过发送")
+        sys.exit(0)
+
+    wt = data["wakeTypes"][wake_type]
+    now = datetime.datetime.now(BJ)
+    picked = pick_slot(wt, now)
+    if picked is None:
+        print(f"当前不在 {wt.get('label', '')} 的餐次窗口内，跳过")
+        sys.exit(0)
+    slot_i, meta, diff = picked
+    idx = rotation_index()
+    ref = wt["refs"][idx]
+    title, content = build_message(data, wt, ref, slot_i, meta, idx)
+
+    payload = json.dumps({
+        "token": token,
+        "title": title,
+        "content": content,
+        "template": "txt",
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        "https://www.pushplus.plus/send",
+        data=payload,
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        body = resp.read().decode("utf-8")
+        print(f"推送成功 [{wt.get('label', '')} / {meta['title']} / 餐后{diff}分钟]：", body)
+
+
+if __name__ == "__main__":
+    main()
